@@ -596,15 +596,27 @@ function boot(){
   return migrate(d);
 }
 function read(k){ try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;} }
-function save(){ try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){} if(session && !applyingRemote) scheduleSync(); }
+var __quota=false;
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(DB));__quota=false;}catch(e){ if(!__quota){__quota=true; try{alert("Sin espacio en el teléfono: tu entrenamiento NO se está guardando. Exporta tus datos.");}catch(e2){}} } if(session && !applyingRemote) scheduleSync(); }
+function esObj(x){ return !!x && typeof x==="object" && !Array.isArray(x); }
 function migrate(d){
-  d=d||{};
-  if(!d.sessions) d.sessions={};
-  d.settings=d.settings||{};
+  /* defensivo de verdad: un número, un booleano, una cadena o un arreglo en
+     localStorage tumbaban el arranque completo (en "use strict" asignar sobre
+     un primitivo lanza, y DB se construye en el top level). */
+  if(!esObj(d)) d={};
+  if(!esObj(d.sessions)) d.sessions={};
+  if(!esObj(d.settings)) d.settings={};
+  if(!Array.isArray(d.body)) d.body=[];
   d.settings.theme=d.settings.theme||"light";
-  d.body=d.body||[];
-  for(const k in d.sessions){ const s=d.sessions[k]; s.ex=s.ex||{}; s.customIds=s.customIds||[]; s.note=s.note||"";
-    for(const id in s.ex){ const e=s.ex[id]; e.sets=e.sets||[]; e.note=e.note||""; e.done=!!e.done; e.nameKey=e.nameKey||slug(e.name||id); } }
+  for(const k in d.sessions){ const s=d.sessions[k];
+    if(!esObj(s)){ delete d.sessions[k]; continue; }
+    if(!esObj(s.ex)) s.ex={};
+    if(!Array.isArray(s.customIds)) s.customIds=[];
+    s.note=s.note||"";
+    for(const id in s.ex){ const e=s.ex[id];
+      if(!esObj(e)){ delete s.ex[id]; continue; }
+      if(!Array.isArray(e.sets)) e.sets=[];
+      e.note=e.note||""; e.done=!!e.done; e.nameKey=e.nameKey||slug(e.name||id); } }
   d.schemaVersion=SCHEMA;
   return d;
 }
@@ -629,23 +641,49 @@ async function doSignIn(email,pw,btn){
   const {data}=await sb.auth.getSession(); session=(data&&data.session)||null;
   await afterLogin();
 }
-async function afterLogin(){ await pullRemote(); await pushRemote(); if(V.t==='data') renderData(); }
+async function afterLogin(){
+  /* El push REEMPLAZA el blob completo. Si el pull falló (500, RLS, la red que
+     parpadea en el login) nunca debe empujarse: con el teléfono recién
+     instalado, ese push subía `sessions:{}` y borraba TODO el historial de la
+     nube. Mismo bug que Cashy cerró en df5052a. */
+  const r=await pullRemote();
+  if(r&&r.ok) await pushRemote();
+  else { syncMsg="Sin conexión — no se subió nada"; updateSyncLine(); }
+  if(V.t==='data') renderData();
+}
 async function doSignOut(){ try{ if(sb) await sb.auth.signOut(); }catch(e){} session=null; if(V.t==='data') renderData(); }
+var __nubeVista=0;
 async function pullRemote(){
-  if(!sb||!session) return;
+  if(!sb||!session) return {ok:false};
   syncMsg="Sincronizando…"; updateSyncLine();
   try{
     const {data,error}=await sb.from('workout_data').select('data').eq('id',session.user.id).maybeSingle();
-    if(error){ syncMsg="Error: "+error.message; updateSyncLine(); return; }
-    if(data && data.data){ applyingRemote=true; DB=migrate(mergeDB(DB,data.data)); try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){} applyingRemote=false; render(); }
+    if(error){ syncMsg="Error: "+error.message; updateSyncLine(); return {ok:false}; }
+    if(data && data.data){
+      applyingRemote=true;
+      try{ DB=migrate(mergeDB(DB,data.data)); }
+      finally{ applyingRemote=false; }   /* si el merge truena, la bandera NO puede quedarse encendida: save() dejaba de agendar pushes y la sync moría en silencio */
+      try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}
+      render();
+      __nubeVista=Object.keys((data.data.sessions)||{}).length;
+    } else { __nubeVista=0; }
     syncMsg="Sincronizado"; updateSyncLine();
-  }catch(e){ syncMsg="Sin conexión."; updateSyncLine(); }
+    return {ok:true};
+  }catch(e){ applyingRemote=false; syncMsg="Sin conexión."; updateSyncLine(); return {ok:false}; }
 }
 async function pushRemote(){
   if(!sb||!session) return;
   DB.updatedAt=Date.now();
-  const clean={schemaVersion:DB.schemaVersion,settings:DB.settings||{},updatedAt:DB.updatedAt,sessions:{}};
+  /* `body` faltaba en el paquete: el peso y las medidas eran SOLO locales y no
+     sobrevivían a un cambio de teléfono. El fix de julio arregló la bajada
+     (mergeDB) pero nunca la subida. */
+  const clean={schemaVersion:DB.schemaVersion,settings:DB.settings||{},updatedAt:DB.updatedAt,sessions:{},body:DB.body||[]};
   for(const k in DB.sessions){ if(isTrained(DB.sessions[k])) clean.sessions[k]=DB.sessions[k]; }
+  const nLocal=Object.keys(clean.sessions).length;
+  if(__nubeVista>0 && nLocal===0){
+    syncMsg="⚠ No subí nada: iba a vaciar la nube."; updateSyncLine();
+    return;   /* subir 0 sesiones sobre una nube con historial es siempre un accidente */
+  }
   try{
     const {error}=await sb.from('workout_data').upsert({id:session.user.id,data:clean,updated_at:new Date().toISOString()});
     syncMsg=error?("Error: "+error.message):"Sincronizado"; updateSyncLine();
@@ -662,8 +700,8 @@ function mergeDB(local,remote){
   keys.forEach(k=>{ const a=ls[k], b=rs[k]; out.sessions[k]=(a&&b)?richerSession(a,b):(a||b); });
   /* cuerpo: fusionar por fecha (antes se perdía al importar/sincronizar) */
   const bm={};
-  (remote.body||[]).forEach(x=>{ if(x&&x.date) bm[x.date]=x; });
-  (local.body||[]).forEach(x=>{ if(!x||!x.date) return;
+  (Array.isArray(remote.body)?remote.body:[]).forEach(x=>{ if(x&&x.date) bm[x.date]=x; });
+  (Array.isArray(local.body)?local.body:[]).forEach(x=>{ if(!x||!x.date) return;
     const o=bm[x.date];
     if(!o) bm[x.date]=x;
     else{ const filled=e=>["weight","arm","shoulder","chest","waist","note"].filter(f=>e[f]).length;
@@ -1155,8 +1193,17 @@ function gDone(){
   const st=GS.steps[GS.i]; if(!st||st.t!=="set"){ gNext(); return; }
   const e=curEx(st.id); const row=e.sets[st.si];
   /* autollenar con el sugerido si quedó vacío */
-  if(!row.reps){ const d=defReps(e); if(d!=="") row.reps=d; }
-  if(!row.weight){ const d=defWeight(e); if(d!=="") row.weight=d; }
+  if(!row.reps){ const d=defReps(e); if(d!=="") row.reps=d;
+    else { /* objetivo sin número ("MAX"): se toma lo de la última serie con
+              datos, o se pide el dato — pero NUNCA se guarda una serie vacía,
+              que era lo que dejaba el guiado atorado para siempre */
+      const prev=(e.sets||[]).slice(0,st.si).reverse().find(x=>x&&x.reps);
+      if(prev) row.reps=prev.reps;
+      else { const v=prompt("¿Cuántas repeticiones hiciste?",""); if(v&&/\d/.test(v)) row.reps=String(parseInt(v,10)); }
+    } }
+  if(!row.weight){ const d=defWeight(e); if(d!=="") row.weight=d;
+    else { const pw=(e.sets||[]).slice(0,st.si).reverse().find(x=>x&&x.weight); if(pw) row.weight=pw.weight; } }
+  if(!row.reps){ toast&&toast("Escribe las repeticiones para marcarla lista"); return; }
   /* si ya se llenaron todas las series del ejercicio, marcarlo hecho */
   if(e.sets.every(x=>x.reps)) e.done=true;
   save(); checkPR(st.id); buzz(12);
