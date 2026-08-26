@@ -213,10 +213,15 @@ html.guided .tabs, html.guided .fab{display:none;}
 .gsn i{font-style:normal;color:var(--faint);font-weight:500;}
 .gshead{padding-top:0;}
 .ginstr{padding:14px 2px 2px;}
-.ginfo{background:var(--panel);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);margin-top:9px;}
+.ginfo{background:var(--panel);border-radius:16px;padding:14px 16px 14px 46px;box-shadow:var(--shadow);margin-top:9px;position:relative;cursor:pointer;}
 .ginfo .gin{font-size:15px;font-weight:600;letter-spacing:-.015em;}
 .ginfo .git{font-size:12.5px;color:var(--acc);font-weight:650;margin-top:3px;}
 .ginfo .gii{font-size:12.5px;color:var(--dim);margin-top:5px;line-height:1.5;font-weight:450;}
+.ginfo .gick{position:absolute;left:13px;top:15px;width:21px;height:21px;border-radius:50%;
+  box-shadow:inset 0 0 0 1.5px var(--line);display:flex;align-items:center;justify-content:center;color:transparent;transition:all .15s;}
+.ginfo.idone .gick{background:var(--green);box-shadow:none;color:#fff;}
+.ginfo.idone .gin{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--line);}
+.ginfo:active{transform:scale(.99);}
 .gbig{padding:17px;font-size:16px;margin-top:18px;}
 .gnav{display:flex;gap:8px;margin-top:12px;}
 .gnav button{flex:1;padding:13px;border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);
@@ -534,18 +539,17 @@ const R = {
      ["Press de pecho en suelo con mancuernas","Pecho","3","8-12","7.5","Acostado en el tapete. Baja lento (2s), empuja explosivo."],
      ["Press de hombros sentado con mancuernas","Hombros","3","8-12","7.5","Objetivo #2. No arquees la espalda baja."],
      ["Flexiones (estándar → diamante)","Pecho/Tríc.","2","MAX","corp.","Última serie al fallo. Meta 15+ → pasa a diamante."],
-     ["Apertura de pecho en suelo (fly)","Pecho ext.","2","12-15","7.5","Brazos semi-doblados. Abre hasta estirar, cierra controlado."],
      ["Remo inclinado bilateral","Espalda","2","12","7.5","Para no descuidar espalda. Jala con el codo, retén 1s."]]},
    {label:"Superseries",sub:"Alterna el par · sin descanso en medio",kind:"strength",superset:true,log:true,items:[
      ["Elevaciones laterales con pausa","Hombro lat.","3","12-15","3.5","Pausa 1s arriba. No balancees el cuerpo."],
-     ["Extensión de tríceps sobre cabeza","Tríceps","3","12-15","7.5","Codos fijos, solo el antebrazo se mueve. Ojo codo derecho."]]},
-   {label:"Brazos",sub:"Series directas · 90 s de descanso",kind:"strength",log:true,rest:90,minRest:60,items:[
+     ["Extensión de tríceps tumbado — agarre neutro","Tríceps","3","12-15","7.5","Tumbado, codos al techo, baja junto a la sien. El agarre neutro cuida tu codo derecho; si molesta, para."]]},
+   {label:"Brazos",sub:"Series directas · 2 min",kind:"strength",log:true,items:[
      ["Fondos entre sillas (dips)","Tríceps/Pecho","2","8-12","corp.","Dos sillas estables. Baja a 90° en el codo. Descansa completo antes del curl.","3"],
      ["Curl de bíceps (finisher)","Bíceps","2","12-15","7.5","Objetivo #1. El brazo izquierdo marca el ritmo."]]},
-   {label:"Core",sub:"Circuito ×3 · 60 s entre rondas",kind:"core",circuit:true,log:true,rest:60,items:[
-     ["Crunch con mancuerna en el pecho","Core","3","12-15","3.5","El ejercicio de core que más sientes."],
-     ["Plancha frontal","Core","3","40-45s","—","Activa el core al exhalar. Cadera neutra. Reps = segundos."]]},
-   {label:"Finisher",sub:"Opcional · fuerza real",kind:"finisher",log:false,items:[
+   {label:"Core",sub:"Circuito ×2 · 60 s entre rondas",kind:"core",circuit:true,log:true,rest:60,items:[
+     ["Crunch con mancuerna en el pecho","Core","2","12-15","3.5","El ejercicio de core que más sientes."],
+     ["Plancha frontal","Core","2","40-45s","—","Activa el core al exhalar. Cadera neutra. Reps = segundos."]]},
+   {label:"Finisher",sub:"Opcional (no cuenta en el %) · fuerza real · 60 s",kind:"finisher",log:true,rest:60,minRest:0,items:[
      ["Farmer carry (caminata del granjero)","Agarre/Core","2","30-40 pasos","2×7.5","Core apretado, postura firme. Esto es cargar sin problema."]]}
  ]},
  B:{letter:"B",name:"Pierna",focus:"Piernas · Movilidad · Potencia",sections:[
@@ -557,19 +561,18 @@ const R = {
    {label:"Potencia / Pliometría",sub:"Nivel 1 · fresco, pocas reps",kind:"power",log:false,items:[
      ["Pogo hops (saltitos en punta)","Tobillo/Pant.","3","20s","corp.","Rebota rápido. Aterriza suave y silencioso."],
      ["Skater hops (saltos laterales)","Cadera/Rodilla","2","8 c/l","corp.","Aterriza y estabiliza 1s. Blindaje de rodilla."]]},
-   {label:"Fuerza",sub:"Series directas · 2 min",kind:"strength",log:true,items:[
+   {label:"Fuerza",sub:"Series directas · 2 min · mismo peso toda la sesión",kind:"strength",log:true,items:[
      ["Sentadilla búlgara con mancuernas","Cuádriceps","3","8-10 c/l","7.5","Una mancuerna en cada mano, a los costados (7.5 c/u). Pie trasero en sofá. Rodilla NO pasa la punta del pie."],
-     ["Peso muerto rumano con mancuernas","Isquio/Glúteo","3","10-12","7.5","Bisagra de cadera, espalda recta. Siente el estiramiento."],
-     ["Zancada trasera con mancuernas","Glúteo/Quad","3","10 c/l","7.5","Una mancuerna en cada mano, a los costados. Paso amplio atrás, empuja con talón delantero."],
-     ["Elevación de cadera / hip thrust","Glúteo","3","12-20","7.5","Apoya hombros en el sofá. Mancuerna en la cadera."],
+     ["Peso muerto rumano — tempo 3s abajo","Isquio/Glúteo","3","12-15","7.5","Llegaste al tope con RPE 8: progresas con más reps y bajada de 3s, mismo peso. Bisagra de cadera, espalda recta."],
+     ["Hip thrust a una pierna","Glúteo","3","10-12 c/l","7.5","Progresión sin cambiar mancuernas: una pierna, la mancuerna en la cadera de ese lado. Izquierdo primero."],
      ["Sentadilla isométrica en pared (wall sit)","Cuádriceps/VMO","2","30-45s","corp.","Blindaje de rodilla. Muslos paralelos al suelo."],
-     ["Elevación de pantorrillas — tempo lento","Pantorrillas","4","15-25","2×7.5","Baja MUY lento (3s). Vertical estricto (tobillo izq.)."]]},
-   {label:"Core",sub:"Circuito ×3 · 60 s entre rondas",kind:"core",circuit:true,log:true,rest:60,items:[
-     ["Plancha lateral con elevación de cadera","Core lateral","3","12 c/l","—","Baja y sube la cadera. Más exigente que estática."],
-     ["Bird-dog con extensión","Estabilidad","3","10 c/l","—","Anti-rotación, protege la lumbar."],
-     ["Dead bug","Core profundo","3","10 c/l","—","Zona baja controlada, espalda pegada al suelo."]]},
+     ["Elevación de pantorrillas a una pierna — tempo lento","Pantorrillas","3","12-20 c/l","7.5","A una pierna: doble estímulo sin tocar las mancuernas, y control extra para tu tobillo izquierdo. Baja MUY lento (3s)."]]},
+   {label:"Core",sub:"Circuito ×2 · 60 s entre rondas",kind:"core",circuit:true,log:true,rest:60,items:[
+     ["Plancha lateral con elevación de cadera","Core lateral","2","12 c/l","—","Baja y sube la cadera. Más exigente que estática."],
+     ["Bird-dog con extensión","Estabilidad","2","10 c/l","—","Anti-rotación, protege la lumbar."],
+     ["Dead bug","Core profundo","2","10 c/l","—","Zona baja controlada, espalda pegada al suelo."]]},
    {label:"Movilidad",sub:"Enfriamiento · estático · 8–10 min",kind:"mobility",log:false,items:[
-     ["Estiramiento de psoas / flexor de cadera","Cadera","1","45s c/l","—","Clave para tu cadera que truena."],
+     ["Estiramiento de psoas — zancada baja","Cadera","1","45s c/l","—","Rodilla en el suelo, glúteo apretado, pelvis metida (NO arquees la lumbar). Brazo del mismo lado arriba, inclínate ligero al lado contrario. Sin rebotes. Clave para tu cadera que truena."],
      ["Cuádriceps + isquios + pantorrilla","Pierna","1","45s c/l","—","Estira lo que trabajaste hoy."],
      ["Figura-4 de glúteo + apertura de tobillo","Glúteo/Tobillo","1","45s c/l","—","Cierra el día."]]},
    {label:"Cardio",sub:"Finisher",kind:"cardio",log:false,items:[
@@ -581,22 +584,21 @@ const R = {
      ["Movilidad escapular + bisagra sin peso","Espalda/Cadera","1","10","—","Prepara el remo y el patrón de bisagra."],
      ["Movilidad de muñeca + agarre","Muñeca","1","—","—","Prepara curls y agarre."]]},
    {label:"Fuerza",sub:"Series directas · 2 min",kind:"strength",log:true,items:[
-     ["Remo inclinado bilateral con mancuernas","Espalda ancha","4","10-12","7.5","Objetivo #3. Jala con el codo, retén 1s arriba."],
-     ["Remo en T invertida (unilateral)","Espalda media","3","12 c/l","7.5","Rodilla y mano contraria apoyadas. Izquierdo primero."],
-     ["Flexiones","Pecho","2","MAX","corp.","Para mantener el pecho 2×/semana."]]},
-   {label:"Brazos — bíceps",sub:"Objetivo #1 · series directas · 90 s · izquierdo primero",kind:"strength",log:true,rest:90,minRest:60,items:[
+     ["Remo inclinado bilateral con mancuernas","Espalda ancha","3","10-12","7.5","Objetivo #3. Jala con el codo, retén 1s arriba."],
+     ["Remo en T invertida (unilateral)","Espalda media","3","12 c/l","7.5","Rodilla y mano contraria apoyadas. Izquierdo primero."]]},
+   {label:"Brazos — bíceps",sub:"Objetivo #1 · series directas · 2 min · izquierdo primero",kind:"strength",log:true,items:[
      ["Curl de bíceps alternado — tempo 3-1-1","Bíceps","3","10-12","7.5","Baja 3s, pausa 1s, sube 1s. Izq: no compenses con el hombro."],
-     ["Curl concentrado sentado","Bíceps pico","3","10-12","7.5","Codo en el muslo. Aísla 100%. Empareja el izquierdo.","3"],
+     ["Curl concentrado sentado","Bíceps pico","2","10-12","7.5","Codo en el muslo. Aísla 100%. Empareja el izquierdo.","3"],
      ["Curl martillo bilateral","Bíceps/Braq.","2","12-15","7.5","Braquial y antebrazo. Al fallo en la 2ª serie.","3"]]},
-   {label:"Hombro posterior + tríceps",sub:"Salud de hombro · finisher",kind:"strength",log:true,items:[
-     ["Face pulls con banda","Trapecio/Rot.","3","15-20","banda","Postura y hombro sano. Retén 1s. (Sentado, banda en los pies)."],
+   {label:"Hombro posterior + tríceps",sub:"Salud de hombro · 90 s",kind:"strength",log:true,rest:90,minRest:60,items:[
+     ["Face pulls con banda","Trapecio/Rot.","3","20-25","banda","Postura y hombro sano. Retén 1s. (Sentado, banda en los pies)."],
      ["Elevaciones laterales","Hombro lat.","2","12-15","3.5","Hombro 2×/semana."],
-     ["Extensión de tríceps (finisher)","Tríceps","2","12-15","7.5","Brazos 2×/semana."]]},
-   {label:"Core",sub:"Circuito ×3 · 60 s entre rondas",kind:"core",circuit:true,log:true,rest:60,items:[
-     ["Elevación de piernas + hold 2s","Core bajo","3","10-12","—","Detente a 15cm del suelo. Cadera: normal si truena."],
-     ["Superman con pausa arriba (2s)","Lumbar","3","12-15","—","No hiperextiendas el cuello."],
+     ["Patada de tríceps (kickback)","Tríceps","2","12-15","7.5","Tronco inclinado, codo pegado al cuerpo. Amable con tu codo derecho."]]},
+   {label:"Core",sub:"Circuito ×2 · 60 s entre rondas",kind:"core",circuit:true,log:true,rest:60,items:[
+     ["Elevación de piernas + hold 2s","Core bajo","2","10-12","—","Detente a 15cm del suelo. Cadera: normal si truena."],
+     ["Superman con pausa arriba (2s)","Lumbar","2","12-15","—","No hiperextiendas el cuello."],
      ["Plancha frontal al fallo de tiempo","Core","2","40-50s","—","Aguanta hasta no poder más. Reps = segundos."]]},
-   {label:"Finisher",sub:"Opcional · antebrazos + vida real",kind:"finisher",log:false,items:[
+   {label:"Finisher",sub:"Opcional (no cuenta en el %) · antebrazos + vida real · 60 s",kind:"finisher",log:true,rest:60,minRest:0,items:[
      ["Wrist curls","Antebrazo","2","15","7.5","Objetivo secundario: antebrazos."],
      ["Farmer carry","Agarre/Core","2","30-40 pasos","2×7.5","Fuerza de vida real."]]}
  ]},
@@ -605,16 +607,15 @@ const R = {
      ["CARs de hombro (círculos lentos)","Hombro","1","5 c/l","—","Clave para tu molestia de hombro izquierdo."],
      ["Movilidad de muñeca + agarre","Muñeca","1","—","—","Prepara curls y extensiones."],
      ["Band pull-aparts","Espalda alta","1","×15","banda","Despierta escápulas y hombro posterior."]]},
-   {label:"Brazos",sub:"Lo que en plan de 3 vivía en A y C · directas · 90 s",kind:"strength",log:true,rest:90,minRest:60,items:[
-     ["Curl concentrado sentado","Bíceps pico","3","10-12","7.5","Codo en el muslo. Aísla 100%. Empareja el izquierdo."],
-     ["Extensión de tríceps sobre cabeza","Tríceps","2","12-15","7.5","Codos fijos, solo el antebrazo se mueve."],
+   {label:"Brazos",sub:"Lo que en plan de 3 vivía en A y C · directas · 2 min",kind:"strength",log:true,items:[
+     ["Curl concentrado sentado","Bíceps pico","2","10-12","7.5","Codo en el muslo. Aísla 100%. Empareja el izquierdo."],
+     ["Extensión de tríceps tumbado — agarre neutro","Tríceps","2","12-15","7.5","Tumbado, codos al techo, baja junto a la sien. Agarre neutro por tu codo derecho."],
      ["Curl martillo bilateral","Bíceps/Braq.","2","12-15","7.5","Braquial y antebrazo: brazo más grueso."],
      ["Fondos entre sillas (dips)","Tríceps/Pecho","2","8-12","corp.","Dos sillas estables. Baja a 90° en el codo."]]},
    {label:"Superseries — hombro",sub:"Alterna los pares · sin descanso en medio",kind:"strength",superset:true,log:true,items:[
      ["Elevaciones laterales con pausa","Hombro lat.","3","12-15","3.5","Pausa 1s arriba. Hombros redondeados: objetivo #2."],
      ["Pájaros (elevación posterior inclinado)","Hombro post.","3","12-15","3.5","Inclinado 45°, abre con los codos. Hombro sano y 3D."],
-     ["Face pulls con banda","Trapecio/Rot.","2","15-20","banda","Retén 1s. Postura y salud de hombro."],
-     ["Wrist curls","Antebrazo","2","15","7.5","Antebrazos: rematan el brazo."]]},
+     ["Face pulls con banda","Trapecio/Rot.","2","20-25","banda","Retén 1s. Postura y salud de hombro."]]},
    {label:"Core",sub:"Circuito ×2 · 60 s entre rondas",kind:"core",circuit:true,log:true,rest:60,items:[
      ["Plancha frontal","Core","2","40-45s","—","Cadera neutra. Reps = segundos."],
      ["Dead bug","Core profundo","2","10 c/l","—","Espalda baja pegada al suelo."]]}
@@ -637,6 +638,9 @@ function secItems(se,day,s){
     return false;
   });
 }
+/* secciones opcionales (cardio/finisher): no cuentan para el % del día —
+   los datos reales mostraron que nunca se marcan y arrastraban la barra */
+function optKind(k){return k==="finisher"||k==="cardio";}
 /* avance de un ejercicio en fracción: 2 de 3 series = 0.66, hecho = 1 */
 function exFrac(e){
   if(!e) return 0;
@@ -886,7 +890,7 @@ function renderHome(){
     return '<div class="c '+(on?'done':'')+' '+(isT?'today':'')+'"><div class="w">'+wi[wd]+'</div><div class="m">'+(on?on:'·')+'</div></div>';}).join("");
   const rows=planDays().map(id=>{const d=R[id];const s=getSession(t,id,false);
     let tot=0,fr=0;
-    d.sections.forEach(se=>secItems(se,id,s).forEach(it=>{tot++;if(s)fr+=exFrac(s.ex[eid(id,it[0])]);}));
+    d.sections.forEach(se=>{if(optKind(se.kind))return;secItems(se,id,s).forEach(it=>{tot++;if(s)fr+=exFrac(s.ex[eid(id,it[0])]);});});
     if(s)s.customIds.forEach(cid=>{tot++;fr+=exFrac(s.ex[cid]);});
     const pct=tot?Math.round(fr/tot*100):0;
     return '<div class="row '+(pct?'hasp':'')+'" onclick="openDay(\''+t+'\',\''+id+'\')">'+
@@ -914,9 +918,13 @@ function openDay(date,day){openSet.clear();go({t:"day",date,day,from:"home"});}
 function renderDay(){
   const d=R[V.day],date=V.date;const s=getSession(date,V.day,true);
   const app=document.getElementById("app");
-  let tot=0,fr=0,done=0;
-  d.sections.forEach(se=>secItems(se,V.day,s).forEach(it=>{const e=s.ex[eid(V.day,it[0])];tot++;fr+=exFrac(e);if(e&&e.done)done++;}));
-  s.customIds.forEach(cid=>{const e=s.ex[cid];tot++;fr+=exFrac(e);if(e&&e.done)done++;});
+  let tot=0,fr=0,done=0;const visIds=new Set();
+  d.sections.forEach(se=>secItems(se,V.day,s).forEach(it=>{const id=eid(V.day,it[0]);visIds.add(id);
+    if(optKind(se.kind))return;const e=s.ex[id];tot++;fr+=exFrac(e);if(e&&e.done)done++;}));
+  s.customIds.forEach(cid=>{visIds.add(cid);const e=s.ex[cid];tot++;fr+=exFrac(e);if(e&&e.done)done++;});
+  /* lo registrado bajo otra versión de la rutina también cuenta y se muestra */
+  const leftover=Object.keys(s.ex).filter(id=>!visIds.has(id)&&(s.ex[id].done||(s.ex[id].sets||[]).some(x=>x.reps)));
+  leftover.forEach(id=>{const e=s.ex[id];tot++;fr+=exFrac(e);if(e.done)done++;});
   /* progreso parcial: 2 de 3 series cuentan 0.66, no cero */
   const pct=tot?Math.round(fr/tot*100):0;
   let html='<div class="top"><button class="ib plain" onclick="go({t:\''+(V.from||'home')+'\'})">'+ico('back',24)+'</button>'+
@@ -936,6 +944,10 @@ function renderDay(){
   if(s.customIds.length){
     html+='<div class="sec"><div class="lab">Extra</div><div class="sub">Ejercicios que agregaste</div></div>';
     s.customIds.forEach(id=>{const e=s.ex[id];if(e)html+=exItem(id,e,true);});
+  }
+  if(leftover.length){
+    html+='<div class="sec"><div class="lab">Fuera de la rutina actual</div><div class="sub">Registrado con una versión anterior del plan</div></div>';
+    leftover.forEach(id=>html+=exItem(id,s.ex[id],true));
   }
   html+='<button class="addex" onclick="openAdd()">'+ico('plus',18)+' Agregar ejercicio</button><div class="fabspace"></div></div>';
   html+='<button class="fab" onclick="openTimer()">'+ico('timer',19)+' <span id="fabt" class="tab-num">Descanso</span></button>';
@@ -976,7 +988,8 @@ const SIGNS=[
   {k:"molestia muñecas",l:"Muñecas"},
   {k:"molestia tobillo izquierdo",l:"Tobillo izq"},
   {k:"molestia cadera derecha",l:"Cadera der"},
-  {k:"molestia rodilla",l:"Rodilla"}
+  {k:"molestia rodilla",l:"Rodilla"},
+  {k:"molestia codo derecho",l:"Codo der"}
 ];
 function chipRow(id){
   const e=curEx(id); if(!e) return "";
@@ -1141,7 +1154,8 @@ function buildSteps(){
   d.sections.forEach(se=>{
     const its=secItems(se,V.day,s);
     if(!its.length) return;
-    if(!se.log){ steps.push({t:"info",label:se.label,sub:se.sub,items:its}); return; }
+    if(!se.log){ const ids=its.map(it=>seedEx(s,V.day,it,se.kind,se.superset,se.label).id);
+      steps.push({t:"info",label:se.label,sub:se.sub,items:its,ids}); return; }
     const seeded=its.map(it=>seedEx(s,V.day,it,se.kind,se.superset,se.label));
     const nsets=x=>Math.max(parseInt(x.e.target.sets)||1, x.e.sets.length||0);
     if(se.superset||se.circuit){
@@ -1220,10 +1234,13 @@ function renderGuided(){
   let html=head+'<div class="wrap gwrap">';
   if(st.t==="info"){
     html+='<div class="gsec"><div class="eyebrow">'+st.label+'</div><div class="gsub">'+esc(st.sub||"")+'</div></div>';
-    st.items.forEach(it=>{
-      html+='<div class="ginfo"><div class="gin">'+esc(it[0])+'</div><div class="git tab-num">'+esc(it[2])+' × '+esc(it[3])+(it[4]&&it[4]!=="—"?' · '+esc(it[4]):'')+'</div><div class="gii">'+esc(it[5])+'</div></div>';
+    st.items.forEach((it,ix)=>{
+      const iid=st.ids&&st.ids[ix]; const idone=iid&&s.ex[iid]&&s.ex[iid].done;
+      html+='<div class="ginfo'+(idone?' idone':'')+'"'+(iid?' onclick="gTogInfo(\''+iid+'\')"':'')+'>'+
+        (iid?'<div class="gick">'+ico('check',13)+'</div>':'')+
+        '<div class="gin">'+esc(it[0])+'</div><div class="git tab-num">'+esc(it[2])+' × '+esc(it[3])+(it[4]&&it[4]!=="—"?' · '+esc(it[4]):'')+'</div><div class="gii">'+esc(it[5])+'</div></div>';
     });
-    html+='<button class="cmp gbig" onclick="gNext()">Listo '+ico('chev',17)+'</button>';
+    html+='<button class="cmp gbig" onclick="gInfoDone()">Listo, todo hecho '+ico('check',17)+'</button>';
   }else{
     if(!s.ex[st.id]){ GS.steps=buildSteps(); }  /* pruneEmpty pudo limpiar la sesión al navegar: re-sembrar */
     const e=s.ex[st.id];
@@ -1286,6 +1303,15 @@ function gDone(){
   if(st.rest>0){ gStartRest(st.rest,st.minRest); }
   else gNext();
 }
+/* marcar guías (calentamiento/movilidad/etc.) desde el guiado — antes había que
+   marcarlas a mano al final (reporte de Daniel: 0 marcadas en 7 semanas) */
+function gTogInfo(id){ const e=curEx(id); if(!e) return; e.done=!e.done; save(); buzz(6);
+  if(e.done) ptsFly("+5 pts"); render(); }
+function gInfoDone(){ const st=GS.steps[GS.i];
+  if(st&&st.ids){ let n=0;
+    st.ids.forEach(id=>{ const e=curEx(id); if(e&&!e.done){ e.done=true; n++; } });
+    if(n){ save(); ptsFly("+"+(n*5)+" pts"); buzz(10); } }
+  gNext(); }
 function gNext(){
   gStopRest();
   /* al salir del descanso se cierran los valores editados ahí: se re-chequea
@@ -1308,19 +1334,33 @@ function gPrevEx(){ const b=gExIndex(); let prev=b[0];
 function gNextEx(){ const b=gExIndex();
   for(const ix of b){ if(ix>GS.i){ gStopRest(); GS.i=ix; GS.phase="ex"; buzz(6); render(); return; } }
   gFinish(); }
+function gJumpEx(id){
+  /* al primer set pendiente de ese ejercicio (o al primero si ya está completo) */
+  const s=getSession(V.date,V.day,true); let first=-1;
+  for(let i=0;i<GS.steps.length;i++){ const st=GS.steps[i];
+    if(st.t!=="set"||st.id!==id) continue;
+    if(first<0) first=i;
+    const e=s.ex[id];
+    if(!(e&&e.sets[st.si]&&e.sets[st.si].reps)){ closeOv('gMapS'); gJump(i); return; } }
+  if(first>=0){ closeOv('gMapS'); gJump(first); }
+}
 function gMap(){
   const s=getSession(V.date,V.day,true);
   let inner='<div class="xh"><h2>Sesión de hoy</h2><button class="x" onclick="closeOv(\'gMapS\')">'+ico('x',22)+'</button></div>';
-  const b=gExIndex();
-  b.forEach(ix=>{
-    const st=GS.steps[ix];
+  /* un renglón por ejercicio (los circuitos/superseries alternan series, pero
+     aquí no se repite el nombre 9 veces — reporte de Daniel) */
+  const seen=new Set();
+  GS.steps.forEach((st,ix)=>{
     if(st.t==="info"){
-      inner+='<div class="gmr'+(ix===GS.i?' cur':'')+'" onclick="gJump('+ix+')"><div class="gml">'+esc(st.label)+'</div><div class="gmv">guía</div></div>';
-    }else{
-      const e=s.ex[st.id]; const done=(e.sets||[]).filter(x=>x.reps).length; const tot=e.sets.length||parseInt(e.target.sets)||0;
-      const cur=(GS.steps[GS.i]&&GS.steps[GS.i].id===st.id);
-      inner+='<div class="gmr'+(cur?' cur':'')+(e.done?' ok':'')+'" onclick="gJump('+ix+')"><div class="gml">'+esc(e.name)+'</div><div class="gmv tab-num">'+done+'/'+tot+'</div></div>';
+      const allDone=st.ids&&st.ids.length&&st.ids.every(id=>s.ex[id]&&s.ex[id].done);
+      inner+='<div class="gmr'+(ix===GS.i?' cur':'')+(allDone?' ok':'')+'" onclick="gJump('+ix+')"><div class="gml">'+esc(st.label)+'</div><div class="gmv">guía</div></div>';
+      return;
     }
+    if(seen.has(st.id)) return; seen.add(st.id);
+    const e=s.ex[st.id]; if(!e) return;
+    const done=(e.sets||[]).filter(x=>x.reps).length; const tot=e.sets.length||parseInt(e.target.sets)||0;
+    const cur=(GS.steps[GS.i]&&GS.steps[GS.i].id===st.id);
+    inner+='<div class="gmr'+(cur?' cur':'')+(e.done?' ok':'')+'" onclick="gJumpEx(\''+st.id+'\')"><div class="gml">'+esc(e.name)+'</div><div class="gmv tab-num">'+done+'/'+tot+'</div></div>';
   });
   ov('gMapS',inner);
 }
