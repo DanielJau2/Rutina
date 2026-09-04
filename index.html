@@ -37,6 +37,7 @@ try{var __d=JSON.parse(localStorage.getItem("rutina_daniel_v1"));if(__d&&__d.set
   --shadow:0 6px 16px rgba(70,60,30,.07);
   --glassbar:rgba(255,255,255,.46); --glassbrd:rgba(255,255,255,.72); --glasshadow:0 10px 30px rgba(80,68,30,.14);
   --sheetbg:rgba(250,248,243,.92); --scrim:rgba(40,35,20,.32);
+  --btn:#24211a; --btn-txt:#f7f5f0;
 }
 [data-theme="dark"]{
   --ink:#141310; --ink-1:#1c1b15; --ink-2:#25241a; --panel:#1c1b15; --panel2:#25241a; --line:#2f2d22;
@@ -45,6 +46,7 @@ try{var __d=JSON.parse(localStorage.getItem("rutina_daniel_v1"));if(__d&&__d.set
   --shadow:0 6px 16px rgba(0,0,0,.28);
   --glassbar:rgba(28,27,21,.42); --glassbrd:rgba(236,229,214,.12); --glasshadow:0 10px 30px rgba(0,0,0,.42);
   --sheetbg:rgba(24,22,16,.94); --scrim:rgba(6,5,2,.55);
+  --btn:#ece5d6; --btn-txt:#17150f;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0;}
 html{overflow-x:clip;}
@@ -177,7 +179,7 @@ svg{display:block;}
   margin-top:10px;resize:vertical;min-height:46px;outline:none;font-weight:450;letter-spacing:0;line-height:1.5;}
 .nt.shown{display:block;}
 .nt::placeholder{color:var(--faint);}
-.cmp{width:100%;padding:14px;border-radius:12px;background:var(--grad);color:#fff;font-size:14.5px;font-weight:750;
+.cmp{width:100%;padding:14px;border-radius:12px;background:var(--btn);color:var(--btn-txt);font-size:14.5px;font-weight:750;
   margin-top:16px;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 16px rgba(0,0,0,.14);}
 .exi.done .cmp{background:transparent;box-shadow:inset 0 0 0 1px var(--pine-soft);color:var(--green);}
 .addex{width:100%;margin:26px 0 8px;padding:16px;border-radius:14px;background:var(--panel);box-shadow:var(--shadow);
@@ -186,7 +188,7 @@ svg{display:block;}
 
 /* rest timer fab + sheet */
 .fab{position:fixed;right:20px;bottom:calc(var(--safeb) + var(--tabh) + 8px);z-index:35;height:50px;padding:0 20px;border-radius:40px;
-  background:var(--grad);color:#fff;font-size:14.5px;font-weight:750;display:flex;align-items:center;gap:9px;
+  background:var(--btn);color:var(--btn-txt);font-size:14.5px;font-weight:750;display:flex;align-items:center;gap:9px;
   box-shadow:0 10px 26px rgba(0,0,0,.3);letter-spacing:-.01em;transition:transform .18s ease,opacity .18s ease;}
 .fab:active{transform:scale(.95);}
 .fabspace{height:64px;}
@@ -196,7 +198,7 @@ svg{display:block;}
 /* ---- modo guiado ---- */
 html.guided .tabs, html.guided .fab{display:none;}
 .gwrap{padding-bottom:30px;}
-.gstart{width:100%;margin:14px 0 4px;padding:15px;border-radius:14px;background:var(--grad);color:#fff;
+.gstart{width:100%;margin:14px 0 4px;padding:15px;border-radius:14px;background:var(--btn);color:var(--btn-txt);
   font-size:15px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:9px;
   letter-spacing:-.01em;box-shadow:0 8px 20px rgba(0,0,0,.16);}
 .gstart:active{transform:scale(.98);}
@@ -285,6 +287,8 @@ html.guided .tabs, html.guided .fab{display:none;}
 /* ajuste de serie dentro del descanso */
 .gredit{margin:0 0 20px;}
 .gredit .gsn i{font-style:normal;color:var(--faint);font-weight:550;}
+.gredit .grname{font-size:13px;font-weight:650;margin:14px 0 2px;letter-spacing:-.01em;}
+.gredit .grname i{font-style:normal;color:var(--faint);font-weight:500;}
 
 /* sheets/modals */
 .ov{position:fixed;inset:0;z-index:50;background:var(--scrim);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:none;align-items:flex-end;justify-content:center;}
@@ -303,10 +307,10 @@ html.guided .tabs, html.guided .fab{display:none;}
 .tdisp{text-align:center;font-size:76px;font-weight:600;letter-spacing:-.04em;margin:6px 0 22px;line-height:1;}
 .tpre{display:flex;gap:10px;margin-bottom:12px;}
 .tpre button{flex:1;padding:16px 0;border-radius:14px;background:var(--panel2);font-size:16px;font-weight:750;letter-spacing:-.02em;}
-.tpre button:active{background:var(--grad);color:#fff;}
+.tpre button:active{background:var(--btn);color:var(--btn-txt);}
 .tctl{display:flex;gap:10px;}
 .tctl button{flex:1;padding:15px 0;border-radius:14px;font-size:14px;font-weight:700;}
-.tctl .a{background:var(--grad);color:#fff;}
+.tctl .a{background:var(--btn);color:var(--btn-txt);}
 .tctl .b{background:var(--panel2);color:var(--dim);}
 .field{margin-bottom:14px;}
 .field .fl{font-size:11px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:7px;}
@@ -315,7 +319,7 @@ html.guided .tabs, html.guided .fab{display:none;}
 .field input::placeholder{color:var(--faint);font-weight:450;}
 .row3{display:flex;gap:10px;}
 .row3 .field{flex:1;}
-.primary{width:100%;padding:15px;border-radius:13px;background:var(--grad);color:#fff;font-size:15px;font-weight:750;margin-top:6px;letter-spacing:-.01em;box-shadow:0 8px 20px rgba(0,0,0,.16);}
+.primary{width:100%;padding:15px;border-radius:13px;background:var(--btn);color:var(--btn-txt);font-size:15px;font-weight:750;margin-top:6px;letter-spacing:-.01em;box-shadow:0 8px 20px rgba(0,0,0,.16);}
 
 /* history */
 .stats{display:flex;gap:10px;margin:16px 0 26px;}
@@ -353,11 +357,11 @@ html.guided .tabs, html.guided .fab{display:none;}
 .dblk p{font-size:13.5px;color:var(--dim);line-height:1.65;margin-bottom:16px;font-weight:450;letter-spacing:0;}
 .dbtn{width:100%;padding:15px;border-radius:13px;font-size:14.5px;font-weight:700;margin-bottom:10px;display:flex;
   align-items:center;gap:12px;letter-spacing:-.01em;}
-.dbtn.solid{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.14);}
+.dbtn.solid{background:var(--btn);color:var(--btn-txt);box-shadow:0 6px 16px rgba(0,0,0,.14);}
 .dbtn.ghost{background:var(--panel2);color:var(--bone);}
 .dbtn svg{width:19px;height:19px;flex:none;}
 .dbtn .sm{font-size:11.5px;font-weight:450;color:var(--faint);letter-spacing:0;margin-left:auto;}
-.dbtn.solid .sm{color:rgba(255,255,255,.7);}
+.dbtn.solid .sm{color:var(--btn-txt);opacity:.6;}
 .steps{list-style:none;counter-reset:s;}
 .steps li{counter-increment:s;position:relative;padding:8px 0 8px 34px;font-size:13.5px;color:var(--dim);line-height:1.5;font-weight:450;letter-spacing:0;}
 .steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;
@@ -464,6 +468,7 @@ html.guided .tabs, html.guided .fab{display:none;}
 .tabs button:active{transform:scale(.88);}
 
 html.kb .tabs, html.kb .fab{opacity:0;transform:translateY(16px);pointer-events:none;}
+html.sheet .fab{opacity:0;transform:translateY(16px);pointer-events:none;} /* el FAB no flota sobre las hojas */
 
 #toast{position:fixed;left:50%;bottom:calc(var(--safeb) + 96px);transform:translateX(-50%) translateY(20px);
   background:var(--panel);color:var(--text);padding:12px 18px;border-radius:16px;font-size:14px;font-weight:600;
@@ -538,8 +543,7 @@ const R = {
    {label:"Fuerza",sub:"Series directas · 2 min",kind:"strength",log:true,items:[
      ["Press de pecho en suelo con mancuernas","Pecho","3","8-12","7.5","Acostado en el tapete. Baja lento (2s), empuja explosivo."],
      ["Press de hombros sentado con mancuernas","Hombros","3","8-12","7.5","Objetivo #2. No arquees la espalda baja."],
-     ["Flexiones (estándar → diamante)","Pecho/Tríc.","2","MAX","corp.","Última serie al fallo. Meta 15+ → pasa a diamante."],
-     ["Remo inclinado bilateral","Espalda","2","12","7.5","Para no descuidar espalda. Jala con el codo, retén 1s."]]},
+     ["Flexiones (estándar → diamante)","Pecho/Tríc.","2","MAX","corp.","Última serie al fallo. Meta 15+ → pasa a diamante."]]},
    {label:"Superseries",sub:"Alterna el par · sin descanso en medio",kind:"strength",superset:true,log:true,items:[
      ["Elevaciones laterales con pausa","Hombro lat.","3","12-15","3.5","Pausa 1s arriba. No balancees el cuerpo."],
      ["Extensión de tríceps tumbado — agarre neutro","Tríceps","3","12-15","7.5","Tumbado, codos al techo, baja junto a la sien. El agarre neutro cuida tu codo derecho; si molesta, para."]]},
@@ -550,7 +554,7 @@ const R = {
      ["Crunch con mancuerna en el pecho","Core","2","12-15","3.5","El ejercicio de core que más sientes."],
      ["Plancha frontal","Core","2","40-45s","—","Activa el core al exhalar. Cadera neutra. Reps = segundos."]]},
    {label:"Finisher",sub:"Opcional (no cuenta en el %) · fuerza real · 60 s",kind:"finisher",log:true,rest:60,minRest:0,items:[
-     ["Farmer carry (caminata del granjero)","Agarre/Core","2","30-40 pasos","2×7.5","Core apretado, postura firme. Esto es cargar sin problema."]]}
+     ["Farmer carry (caminata del granjero)","Agarre/Core","2","50 pasos","2×7.5","Tu favorito: ~100 pasos por sesión con 7.5 por mano. Core apretado, postura firme."]]}
  ]},
  B:{letter:"B",name:"Pierna",focus:"Piernas · Movilidad · Potencia",sections:[
    {label:"Calentamiento / Movilidad",sub:"8–10 min",kind:"warmup",log:false,items:[
@@ -592,15 +596,14 @@ const R = {
      ["Curl martillo bilateral","Bíceps/Braq.","2","12-15","7.5","Braquial y antebrazo. Al fallo en la 2ª serie.","3"]]},
    {label:"Hombro posterior + tríceps",sub:"Salud de hombro · 90 s",kind:"strength",log:true,rest:90,minRest:60,items:[
      ["Face pulls con banda","Trapecio/Rot.","3","20-25","banda","Postura y hombro sano. Retén 1s. (Sentado, banda en los pies)."],
-     ["Elevaciones laterales","Hombro lat.","2","12-15","3.5","Hombro 2×/semana."],
-     ["Patada de tríceps (kickback)","Tríceps","2","12-15","7.5","Tronco inclinado, codo pegado al cuerpo. Amable con tu codo derecho."]]},
+     ["Elevaciones laterales","Hombro lat.","2","12-15","3.5","Hombro 2×/semana."]]},
    {label:"Core",sub:"Circuito ×2 · 60 s entre rondas",kind:"core",circuit:true,log:true,rest:60,items:[
      ["Elevación de piernas + hold 2s","Core bajo","2","10-12","—","Detente a 15cm del suelo. Cadera: normal si truena."],
      ["Superman con pausa arriba (2s)","Lumbar","2","12-15","—","No hiperextiendas el cuello."],
      ["Plancha frontal al fallo de tiempo","Core","2","40-50s","—","Aguanta hasta no poder más. Reps = segundos."]]},
    {label:"Finisher",sub:"Opcional (no cuenta en el %) · antebrazos + vida real · 60 s",kind:"finisher",log:true,rest:60,minRest:0,items:[
      ["Wrist curls","Antebrazo","2","15","7.5","Objetivo secundario: antebrazos."],
-     ["Farmer carry","Agarre/Core","2","30-40 pasos","2×7.5","Fuerza de vida real."]]}
+     ["Farmer carry","Agarre/Core","2","50 pasos","2×7.5","Tu favorito: ~100 pasos por sesión con 7.5 por mano."]]}
  ]},
  D:{letter:"D",name:"Brazos",focus:"Bíceps · Tríceps · Hombros",sections:[
    {label:"Calentamiento",sub:"Breve · 4–6 min",kind:"warmup",log:false,items:[
@@ -1085,7 +1088,9 @@ function setRow(id,i,st,e){
   '</div>';
 }
 function defReps(e){const m=String(e.target.reps||"").match(/\d+/);return m?m[0]:"";}
-function defWeight(e){const w=String(e.target.weight||"").trim();return /^\d+(\.\d+)?$/.test(w)?w:"";}
+function defWeight(e){const w=String(e.target.weight||"").trim();
+  if(/^\d+(\.\d+)?$/.test(w))return w;
+  const m=w.match(/^2×(\d+(\.\d+)?)$/);return m?m[1]:"";}  /* "2×7.5" = 7.5 por mano */
 function curEx(id){const s=getSession(V.date,V.day,true);return s.ex[id];}
 function toggleOpen(id){const el=document.getElementById("x-"+id);if(!el)return;
   const before=el.getBoundingClientRect().top;
@@ -1277,9 +1282,12 @@ function renderGuided(){
    en guiado el contenedor solo tiene la serie actual, así que lo re-renderizamos completo */
 const _refreshSets=refreshSets;
 refreshSets=function(id){
-  if(V.t==="guided"){ const st=GS.steps[GS.i];
-    if(st&&st.t==="set"&&st.id===id){ const box=document.getElementById("sets-"+id);
-      if(box){ const e=curEx(id); box.innerHTML=setRow(id,st.si,e.sets[st.si],e); return; } } }
+  if(V.t==="guided"){
+    let tg=null; const st=GS.steps[GS.i];
+    if(GS.phase==="rest"&&GS.round) tg=GS.round.find(r=>r.id===id)||null;
+    else if(st&&st.t==="set"&&st.id===id) tg={id,si:st.si};
+    if(tg){ const box=document.getElementById("sets-"+id);
+      if(box){ const e=curEx(id); box.innerHTML=setRow(id,tg.si,e.sets[tg.si],e); return; } } }
   _refreshSets(id);
 };
 function gDone(){
@@ -1287,19 +1295,18 @@ function gDone(){
   const e=curEx(st.id); const row=e.sets[st.si];
   /* autollenar con el sugerido si quedó vacío */
   if(!row.reps){ const d=defReps(e); if(d!=="") row.reps=d;
-    else { /* objetivo sin número ("MAX"): se toma lo de la última serie con
-              datos, o se pide el dato — pero NUNCA se guarda una serie vacía,
-              que era lo que dejaba el guiado atorado para siempre */
+    else { /* objetivo sin número ("MAX", flexiones): hereda la serie anterior;
+              si no hay, se deja vacía y se llena EN EL DESCANSO como todo lo
+              demás (pedido de Daniel: nunca bloquear el arranque del timer).
+              gNext() la rescata al salir del descanso si sigue vacía. */
       const prev=(e.sets||[]).slice(0,st.si).reverse().find(x=>x&&x.reps);
       if(prev) row.reps=prev.reps;
-      else { const v=prompt("¿Cuántas repeticiones hiciste?",""); if(v&&/\d/.test(v)) row.reps=String(parseInt(v,10)); }
     } }
   if(!row.weight){ const d=defWeight(e); if(d!=="") row.weight=d;
     else { const pw=(e.sets||[]).slice(0,st.si).reverse().find(x=>x&&x.weight); if(pw) row.weight=pw.weight; } }
-  if(!row.reps){ toast&&toast("Escribe las repeticiones para marcarla lista"); return; }
   /* si ya se llenaron todas las series del ejercicio, marcarlo hecho */
-  if(e.sets.every(x=>x.reps)) e.done=true;
-  save(); checkPR(st.id); buzz(12); ptsFly("+10 pts");
+  if(e.sets.length&&e.sets.every(x=>x.reps)) e.done=true;
+  save(); checkPR(st.id); buzz(12); if(row.reps)ptsFly("+10 pts");
   if(st.rest>0){ gStartRest(st.rest,st.minRest); }
   else gNext();
 }
@@ -1312,14 +1319,27 @@ function gInfoDone(){ const st=GS.steps[GS.i];
     st.ids.forEach(id=>{ const e=curEx(id); if(e&&!e.done){ e.done=true; n++; } });
     if(n){ save(); ptsFly("+"+(n*5)+" pts"); buzz(10); } }
   gNext(); }
+/* la "ronda" que cierra en este descanso: el paso actual más los inmediatos
+   anteriores que encadenaron sin descanso (superserie / circuito) */
+function gRound(){
+  const st=GS.steps[GS.i]; if(!st||st.t!=="set") return [];
+  const grp=[GS.i]; let j=GS.i-1;
+  while(j>=0&&GS.steps[j].t==="set"&&GS.steps[j].rest===0){ grp.unshift(j); j--; }
+  return grp;
+}
 function gNext(){
   gStopRest();
-  /* al salir del descanso se cierran los valores editados ahí: se re-chequea
-     récord y se marca el ejercicio como hecho si ya quedó completo */
-  const st=GS.steps[GS.i];
-  if(st&&st.t==="set"){ const e=curEx(st.id);
-    if(e&&e.sets.length&&e.sets.every(x=>x.reps)) e.done=true;
-    save(); checkPR(st.id); }
+  /* al salir del descanso se cierra TODA la ronda editada ahí: se rescatan
+     series vacías, se re-chequea récord y se marca lo que quedó completo */
+  gRound().forEach(ix=>{ const stx=GS.steps[ix]; const e=curEx(stx.id); if(!e) return;
+    const row=e.sets[stx.si];
+    if(row&&!row.reps&&ix===GS.i){ /* sigue vacía (objetivo "MAX" sin historia): último recurso */
+      const v=prompt("¿Cuántas repeticiones hiciste de "+e.name+"?","");
+      if(v&&/\d/.test(v)) row.reps=String(parseInt(v,10));
+    }
+    if(e.sets.length&&e.sets.every(x=>x.reps)) e.done=true;
+    save(); checkPR(stx.id);
+  });
   if(GS.i>=GS.steps.length-1){ gFinish(); return; }
   GS.i++; GS.phase="ex"; render(); }
 function gJump(i){ closeOv("gMapS"); gStopRest(); GS.i=i; GS.phase="ex"; render(); }
@@ -1396,16 +1416,24 @@ function renderGRest(app){
       ntxt=e.name+" · serie "+(nx.si+1)+(w&&w!=="—"?" · "+w+(/[a-z]/i.test(w)?"":" kg"):""); } }
   const wait=GT.minRest-gElapsed();
   /* la serie recién hecha se ajusta AQUÍ, durante el descanso: así el registro
-     no roba ~20 s extra entre serie y descanso (pedido de Daniel, ago 2026) */
+     no roba ~20 s extra entre serie y descanso (pedido de Daniel, ago 2026).
+     Si la ronda encadenó varios ejercicios sin descanso (superserie/circuito),
+     se editan TODOS, no solo el último. */
   let edit="";
-  const st=GS.steps[GS.i];
-  if(st&&st.t==="set"&&s.ex[st.id]){ const e=s.ex[st.id];
-    edit='<div class="gser gredit"><div class="gsn">Ajusta la serie '+(st.si+1)+' <i>· '+esc(e.name)+'</i></div>'+
-      '<div class="shead gshead"><span></span><span>Reps</span><span>Peso</span><span>RPE</span></div>'+
-      '<div id="sets-'+st.id+'">'+setRow(st.id,st.si,e.sets[st.si],e)+'</div>'+
-      '<button class="ntbtn" onclick="toggleNote(\''+st.id+'\',this)">'+ico('plus',14)+' Nota / molestia</button>'+
-      '<div class="ntx'+(e.note?' shown':'')+'">'+chipRow(st.id)+'</div>'+
-      '<textarea class="nt'+(e.note?' shown':'')+'" placeholder="Notas (técnica, molestias, sensaciones…)" oninput="setNote(\''+st.id+'\',this.value)">'+esc(e.note)+'</textarea></div>';
+  const grp=gRound(); GS.round=[];
+  if(grp.length&&s.ex[GS.steps[GS.i].id]){
+    const st=GS.steps[GS.i]; const eCur=s.ex[st.id];
+    edit='<div class="gser gredit"><div class="gsn">'+(grp.length>1?'Ajusta la ronda':'Ajusta la serie '+(st.si+1))+
+      (grp.length>1?'':' <i>· '+esc(eCur.name)+'</i>')+'</div>';
+    grp.forEach(ix=>{ const stx=GS.steps[ix]; const e=s.ex[stx.id]; if(!e) return;
+      GS.round.push({id:stx.id,si:stx.si});
+      if(grp.length>1) edit+='<div class="grname">'+esc(e.name)+' <i>· serie '+(stx.si+1)+'</i></div>';
+      edit+='<div class="shead gshead"><span></span><span>Reps</span><span>Peso</span><span>RPE</span></div>'+
+        '<div id="sets-'+stx.id+'">'+setRow(stx.id,stx.si,e.sets[stx.si],e)+'</div>';
+    });
+    edit+='<button class="ntbtn" onclick="toggleNote(\''+st.id+'\',this)">'+ico('plus',14)+' Nota / molestia</button>'+
+      '<div class="ntx'+(eCur.note?' shown':'')+'">'+chipRow(st.id)+'</div>'+
+      '<textarea class="nt'+(eCur.note?' shown':'')+'" placeholder="Notas (técnica, molestias, sensaciones…)" oninput="setNote(\''+st.id+'\',this.value)">'+esc(eCur.note)+'</textarea></div>';
   }
   app.innerHTML='<div class="top"><button class="ib plain" onclick="exitGuided()">'+ico('x',22)+'</button>'+
     '<div class="ttl"><div class="k">Descanso</div><div class="h">Respira</div></div>'+
@@ -1633,8 +1661,8 @@ function impJSON(file){if(!file)return;const r=new FileReader();
 /* ========================= OVERLAYS ========================= */
 function ov(id,inner){let el=document.getElementById(id);if(!el){el=document.createElement("div");el.className="ov";el.id=id;el.onclick=e=>{if(e.target===el)closeOv(id);};document.body.appendChild(el);}
   el.classList.remove("closing");
-  el.innerHTML='<div class="sh" ontouchstart="ovSwipeStart(event)" ontouchmove="ovSwipeMove(event)" ontouchend="ovSwipeEnd(event,\''+id+'\')"><div class="grab"></div>'+inner+'</div>';el.classList.add("on");buzz(6);}
-function closeOv(id){const el=document.getElementById(id);if(!el)return;el.classList.add("closing");setTimeout(function(){el.classList.remove("on");el.classList.remove("closing");},190);}
+  el.innerHTML='<div class="sh" ontouchstart="ovSwipeStart(event)" ontouchmove="ovSwipeMove(event)" ontouchend="ovSwipeEnd(event,\''+id+'\')"><div class="grab"></div>'+inner+'</div>';el.classList.add("on");document.documentElement.classList.add("sheet");buzz(6);}
+function closeOv(id){const el=document.getElementById(id);if(!el)return;el.classList.add("closing");setTimeout(function(){el.classList.remove("on");el.classList.remove("closing");if(!document.querySelector(".ov.on"))document.documentElement.classList.remove("sheet");},190);}
 /* swipe hacia abajo para cerrar la hoja */
 var __ovY=null,__ovSh=null;
 function ovSwipeStart(ev){ __ovY=(ev.touches&&ev.touches[0])?ev.touches[0].clientY:null; __ovSh=ev.currentTarget; }
